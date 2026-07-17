@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6a11cb, #2575fc, #00c6ff);
+    padding: 20px;
+}
+
+.container {
+    width: min(95vw, 420px);
+    background: rgba(255, 255, 255, .12);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
+    text-align: center;
+}
+
+h1 {
+    color: #fff;
+    font-size: clamp(28px, 5vw, 40px);
+    margin-bottom: 15px;
+}
+
+.status {
+    color: #fff;
+    font-size: clamp(18px, 3vw, 22px);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    aspect-ratio: 1;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, .18);
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(40px, 8vw, 70px);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+    user-select: none;
+}
+
+.cell:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, .3);
+}
+
+.win {
+    background: #00e676 !important;
+    color: #111;
+}
+
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #111;
+    color: white;
+}
+
+@media (max-width:768px) {
+
+    .container {
+        width: 90vw;
+    }
+
+}
+
+@media (max-width:480px) {
+
+    .container {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .board {
+        gap: 10px;
+    }
+
+    .cell {
+        border-radius: 15px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 14px;
+    }
+
+}
+
+/* Small Mobile */
+@media (max-width:320px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .board {
+        gap: 8px;
+    }
+
+}
